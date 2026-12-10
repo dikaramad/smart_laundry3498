@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'welcome_screen.dart';
 
-// Latihan 1 - Profile Screen (data masih dummy).
+// Profile Screen (data masih dummy), dipakai sebagai tab Profil pada DashboardScreen.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.isOwner = false});
 
@@ -17,7 +17,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   static const _muted = Color(0xFF3F4967);
 
   bool _notifikasi = true;
-  int _tabIndex = 3;
 
   String get _nama => widget.isOwner ? 'Budi Santoso' : 'Siti Amelia';
   String get _role => widget.isOwner ? 'Owner' : 'Staff / Kasir';
@@ -36,56 +35,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFEEF4FD),
-      appBar: AppBar(
-        backgroundColor: _blue,
-        foregroundColor: Colors.white,
-        title: Text(
-          widget.isOwner ? 'Profil Owner' : 'Profil Staff',
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(12),
-          children: [
-            _headerCard(),
-            const SizedBox(height: 12),
-            _infoCard(),
-            const SizedBox(height: 12),
-            _settingCard(),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: _keluar,
-              icon: const Icon(Icons.logout),
-              label: const Text('Keluar dari Akun',
-                  style: TextStyle(fontWeight: FontWeight.w800)),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.red,
-                side: const BorderSide(color: Colors.red),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+    // Halaman ini ditampilkan di dalam DashboardScreen (tab Profil),
+    // sehingga Scaffold, AppBar, dan NavigationBar disediakan oleh DashboardScreen.
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        _headerCard(),
+        const SizedBox(height: 12),
+        _infoCard(),
+        const SizedBox(height: 12),
+        _settingCard(),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: _keluar,
+          icon: const Icon(Icons.logout),
+          label: const Text('Keluar dari Akun',
+              style: TextStyle(fontWeight: FontWeight.w800)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Colors.red,
+            side: const BorderSide(color: Colors.red),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
-          ],
+          ),
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tabIndex,
-        onDestinationSelected: (i) => setState(() => _tabIndex = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Beranda'),
-          NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined), label: 'Transaksi'),
-          NavigationDestination(
-              icon: Icon(Icons.inventory_2_outlined), label: 'Stok'),
-          NavigationDestination(
-              icon: Icon(Icons.person_outline), label: 'Profil'),
-        ],
-      ),
+      ],
     );
   }
 

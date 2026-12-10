@@ -39,17 +39,29 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // Validate the form, check the credentials, and navigate to Dashboard.
+  // Validate the form, check the credentials, and navigate to Dashboard
+  // sesuai role (Owner / Staff).
   void _submit() {
     final form = _formKey.currentState!;
     if (!form.validate()) return;
 
     final email = _emailController.text.trim().toLowerCase();
-    final password = _passwordController.text.trim().toLowerCase();
+    final password = _passwordController.text;
 
-    if (email == 'dika@gmail.com' && password == '12345') {
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const DashboardScreen()),
+    String? role;
+
+    if (email == 'owner@gmail.com' && password == '12345') {
+      role = 'Owner';
+    } else if (email == 'stevi@gmail.com' && password == '12345') {
+      role = 'Staff';
+    }
+
+    if (role != null) {
+      final String loginRole = role;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => DashboardScreen(role: loginRole),
+        ),
       );
     } else {
       setState(() => _credentialsError = 'Email atau kata sandi salah.');

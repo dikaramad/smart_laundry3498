@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+
+import 'theme/app_theme.dart';
 import 'screens/welcome_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const SmartLaundryApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class SmartLaundryApp extends StatelessWidget {
+  const SmartLaundryApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Smart Laundry',
       debugShowCheckedModeBanner: false,
+      title: 'SmartLaundry',
+      theme: AppTheme.lightTheme,
       home: const WelcomeScreen(),
     );
   }
