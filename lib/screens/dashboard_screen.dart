@@ -73,8 +73,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
       isOwner
           ? OwnerDashboard(onTransaksiBaru: transaksiBaru)
           : StaffDashboard(onTransaksiBaru: transaksiBaru),
-      const Center(
-        child: Text('Halaman Transaksi'),
+      Center(
+        child: ElevatedButton.icon(
+          onPressed: transaksiBaru,
+          icon: const Icon(Icons.add),
+          label: const Text('Transaksi Baru'),
+        ),
       ),
       const Center(
         child: Text('Halaman Stok'),
